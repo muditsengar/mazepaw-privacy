@@ -43,7 +43,7 @@
   <h2>What our server receives</h2>
   <p>The online backup is on from the start. A grown-up can delete it, and it is then switched off. While it is on, our server keeps, under a random number made for the game:</p>
   <ul>
-    <li><strong>Backup:</strong> levels and mazes of the day that were won, with their stars, how many little ones were brought home, and the chosen animal.</li>
+    <li><strong>Backup:</strong> levels and mazes of the day that were won, with their stars, how many little ones were brought home, the chosen animal, the time of the first opening, how many mazes were won and which explanations were seen.</li>
     <li><strong>How the game works:</strong> what happens in the game, such as “level 12 was won”, “the way was shown”, “an ad was shown”, “the shop was opened” or why a payment did not work, with the time, and how long the game was open.</li>
     <li><strong>Kind of phone:</strong> model, Android version, memory, language and the version of the game.</li>
     <li><strong>Errors:</strong> after a crash, a technical text about what went wrong.</li>
@@ -55,7 +55,7 @@
   <p>The free game shows a few ads from Google AdMob. We tell Google that the app is for children: the ads are not personalized and are rated for everybody. The app does not use the phone’s advertising ID and has no permission to read it. Google still receives technical data, such as the IP address and the kind of phone, to show and count ads and to stop fraud. After “No ads” or “Everything” is bought, no ads are loaded.</p>
 
   <h2>Purchases</h2>
-  <p>The shop is on the page for grown-ups, behind a sum. Payments are made through Google Play; we never see card or bank details, a name or an email address. To check that a purchase is real, the app sends the receipt number from Google Play, the product and a random number to our server, which asks Google. The server keeps the product, the time and scrambled numbers (hashes) of the receipt and the random number. Google Play also tells our server directly about payments and refunds. The receipt number itself is kept only until the payment is settled with Google, usually for minutes and at most 30 days. If Google cannot be asked for a long time, it is kept until that is possible, at most 600 days. Purchases are not connected to the game’s backup.</p>
+  <p>The shop is on the page for grown-ups, behind a sum. Payments are made through Google Play; we never see card or bank details, a name or an email address. To check that a purchase is real, the app sends the receipt number from Google Play, the product and a random number to our server, which asks Google. The server keeps the product, the time and scrambled numbers (hashes) of the receipt and the random number. Google Play also tells our server directly about payments and refunds. The receipt number itself is kept only until the payment is settled with Google, usually for minutes and at most 30 days. If Google cannot be asked for a long time, it is kept until that is possible, at most 600 days. Purchases are not connected to the game’s backup. So that we can find out why a payment did not work, each press on a price gets a random number of its own; it is kept with Google’s messages for 600 days and, for 120 days, in the records of how the game works.</p>
 
   <h2>News (off until a grown-up turns it on)</h2>
   <p>If this version offers news and a grown-up turns them on, Google’s Firebase Cloud Messaging gives the phone a random number, so that messages such as “new levels” can arrive. Turning news off deletes that number.</p>
@@ -76,10 +76,11 @@
     <li>Backup: until deleted, or 90 days after the last game. When several phones share one game, two years after the last game.</li>
     <li>How the game works, kind of phone and errors: 120 days. After that we keep only counts of all players together, such as “level 12 was won 340 times”.</li>
     <li>Records of purchases: 600 days.</li>
+    <li>After a deletion: only a scrambled number (hash), for two years, so that another phone of the same game does not bring the deleted data back.</li>
   </ul>
 
   <h2 id="delete">Delete the data</h2>
-  <p>In the app: “For grown-ups”, solve the sum, “Backup and new phone”, “Delete the online data”. Our server deletes the backup and everything kept with it at once, for all phones that share this game, and the backup is switched off. The records of purchases stay for their 600 days; they hold no name and are not connected to the game.</p>
+  <p>In the app: “For grown-ups”, solve the sum, “Backup and new phone”, “Delete the online data”. Our server deletes the backup and the records of this phone at once, and the backup is switched off. If other phones share this game, their records are deleted when the game is opened there the next time, at the latest after 120 days. The records of purchases stay for their 600 days; they hold no name and are not connected to the game.</p>
   <p>Please do this before you remove the game. If it is already removed, write to us; without the help code we may not be able to tell which data is yours, because it holds no name. It is then deleted by itself after the times above. For data held by Google, see <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.</p>
 
   <h2>Children and parents</h2>
